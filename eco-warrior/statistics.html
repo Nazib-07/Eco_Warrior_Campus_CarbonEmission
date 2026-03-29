@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Statistics - Eco Warrior</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="app-container">
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <i class="fas fa-leaf"></i>
+                    <span>Eco Warrior</span>
+                </div>
+            </div>
+            <nav class="sidebar-nav">
+                <a href="dashboard.html" class="nav-item">Dashboard</a>
+                <a href="activities.html" class="nav-item">Activities</a>
+                <a href="statistics.html" class="nav-item active">Statistics</a>
+                <a href="leaderboard.html" class="nav-item">Leaderboard</a>
+                <a href="profile.html" class="nav-item">Profile</a>
+            </nav>
+            <div class="sidebar-footer">
+                <button onclick="logout()" class="logout-btn">Logout</button>
+            </div>
+        </aside>
+        
+        <main class="main-content">
+            <header class="top-bar">
+                <h2>Environmental Impact Statistics</h2>
+                <p>Track your contribution to a greener planet</p>
+            </header>
+            
+            <!-- Impact Summary -->
+            <div class="impact-summary">
+                <div class="impact-card">
+                    <h3>Total CO₂ Saved</h3>
+                    <div class="impact-value" id="co2Saved">0</div>
+                    <span>kg</span>
+                    <div class="trend positive">↑ 34% this month</div>
+                </div>
+                <div class="impact-card">
+                    <h3>Trees Equivalent</h3>
+                    <div class="impact-value" id="treesEquivalent">0</div>
+                    <span>trees</span>
+                    <div class="trend positive">↑ 48% this month</div>
+                </div>
+                <div class="impact-card">
+                    <h3>Water Saved</h3>
+                    <div class="impact-value" id="waterSaved">0</div>
+                    <span>liters</span>
+                    <div class="trend positive">↑ 79% this month</div>
+                </div>
+                <div class="impact-card">
+                    <h3>Waste Diverted</h3>
+                    <div class="impact-value" id="wasteDiverted">0</div>
+                    <span>kg</span>
+                    <div class="trend positive">↑ 16% this month</div>
+                </div>
+            </div>
+            
+            <!-- Charts Grid -->
+            <div class="stats-charts">
+                <div class="chart-container">
+                    <h3>Monthly Progress</h3>
+                    <canvas id="monthlyProgress"></canvas>
+                </div>
+                <div class="chart-container">
+                    <h3>Activities Distribution</h3>
+                    <canvas id="distributionChart"></canvas>
+                </div>
+                <div class="chart-container">
+                    <h3>Weekly Streak</h3>
+                    <canvas id="streakChart"></canvas>
+                </div>
+                <div class="chart-container">
+                    <h3>Points by Category</h3>
+                    <canvas id="pointsChart"></canvas>
+                </div>
+            </div>
+            
+            <!-- Environmental Metrics -->
+            <div class="metrics-section">
+                <h3>Detailed Environmental Impact</h3>
+                <div class="metrics-grid">
+                    <div class="metric-item">
+                        <div class="metric-header">
+                            <i class="fas fa-trash-alt"></i>
+                            <span>Toxic Waste Reduction</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 34%"></div>
+                        </div>
+                        <div class="metric-value">34% reduction</div>
+                    </div>
+                    <div class="metric-item">
+                        <div class="metric-header">
+                            <i class="fas fa-tint"></i>
+                            <span>Water Conservation</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 48%"></div>
+                        </div>
+                        <div class="metric-value">48% improvement</div>
+                    </div>
+                    <div class="metric-item">
+                        <div class="metric-header">
+                            <i class="fas fa-charging-station"></i>
+                            <span>Energy Efficiency</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 79%"></div>
+                        </div>
+                        <div class="metric-value">79% increase</div>
+                    </div>
+                    <div class="metric-item">
+                        <div class="metric-header">
+                            <i class="fas fa-smog"></i>
+                            <span>Air Quality Index</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 16%"></div>
+                        </div>
+                        <div class="metric-value">16% improvement</div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Waste Management Stats -->
+            <div class="waste-management">
+                <h3>Waste Management Statistics</h3>
+                <div class="waste-stats-grid">
+                    <div class="waste-stat">
+                        <h4>Waste Reusing</h4>
+                        <div class="stat-detail">
+                            <span>Reused Items</span>
+                            <div class="percentage">86%</div>
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 86%"></div>
+                            </div>
+                        </div>
+                        <div class="stat-detail">
+                            <span>Upcycled Materials</span>
+                            <div class="percentage">37%</div>
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 37%"></div>
+                            </div>
+                        </div>
+                        <div class="stat-detail">
+                            <span>Composting Rate</span>
+                            <div class="percentage">14%</div>
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 14%"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="waste-stat">
+                        <h4>Waste Recycling</h4>
+                        <div class="stat-detail">
+                            <span>Funds Generated</span>
+                            <div class="amount">$5.7M</div>
+                            <div class="trend positive">+12%</div>
+                        </div>
+                        <div class="stat-detail">
+                            <span>Materials Recycled</span>
+                            <div class="amount">$3.6M</div>
+                            <div class="trend positive">+8%</div>
+                        </div>
+                        <div class="stat-detail">
+                            <span>Cost Savings</span>
+                            <div class="amount">$1.4M</div>
+                            <div class="trend positive">+5%</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+    
+    <script src="js/statistics.js"></script>
+</body>
+</html>

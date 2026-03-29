@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Leaderboard - Eco Warrior</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div class="app-container">
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <i class="fas fa-leaf"></i>
+                    <span>Eco Warrior</span>
+                </div>
+            </div>
+            <nav class="sidebar-nav">
+                <a href="dashboard.html" class="nav-item">Dashboard</a>
+                <a href="activities.html" class="nav-item">Activities</a>
+                <a href="statistics.html" class="nav-item">Statistics</a>
+                <a href="leaderboard.html" class="nav-item active">Leaderboard</a>
+                <a href="profile.html" class="nav-item">Profile</a>
+            </nav>
+            <div class="sidebar-footer">
+                <button onclick="logout()" class="logout-btn">Logout</button>
+            </div>
+        </aside>
+        
+        <main class="main-content">
+            <header class="top-bar">
+                <h2>Eco Warrior Leaderboard</h2>
+                <p>Top environmental champions this month</p>
+            </header>
+            
+            <!-- Top 3 Podium -->
+            <div class="podium">
+                <div class="podium-item second">
+                    <div class="podium-avatar">
+                        <img src="https://via.placeholder.com/80" alt="2nd Place">
+                        <div class="podium-rank">2</div>
+                    </div>
+                    <h4 id="secondName">Sarah Green</h4>
+                    <p id="secondPoints">2,450 pts</p>
+                    <div class="trophy silver">
+                        <i class="fas fa-medal"></i>
+                    </div>
+                </div>
+                <div class="podium-item first">
+                    <div class="podium-avatar">
+                        <img src="https://via.placeholder.com/100" alt="1st Place">
+                        <div class="podium-rank">1</div>
+                        <div class="crown">
+                            <i class="fas fa-crown"></i>
+                        </div>
+                    </div>
+                    <h4 id="firstName">Alex Eco</h4>
+                    <p id="firstPoints">3,280 pts</p>
+                    <div class="trophy gold">
+                        <i class="fas fa-trophy"></i>
+                    </div>
+                </div>
+                <div class="podium-item third">
+                    <div class="podium-avatar">
+                        <img src="https://via.placeholder.com/80" alt="3rd Place">
+                        <div class="podium-rank">3</div>
+                    </div>
+                    <h4 id="thirdName">Maria Forest</h4>
+                    <p id="thirdPoints">1,890 pts</p>
+                    <div class="trophy bronze">
+                        <i class="fas fa-medal"></i>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Filter Tabs -->
+            <div class="leaderboard-tabs">
+                <button class="tab-btn active" data-period="weekly">Weekly</button>
+                <button class="tab-btn" data-period="monthly">Monthly</button>
+                <button class="tab-btn" data-period="allTime">All Time</button>
+            </div>
+            
+            <!-- Leaderboard List -->
+            <div class="leaderboard-list">
+                <div class="list-header">
+                    <div class="rank">Rank</div>
+                    <div class="user">Warrior</div>
+                    <div class="points">Points</div>
+                    <div class="badges">Badges</div>
+                    <div class="trend">Trend</div>
+                </div>
+                <ul id="leaderboardList" class="leaderboard-items"></ul>
+            </div>
+            
+            <!-- Your Rank Card -->
+            <div class="your-rank-card" id="yourRankCard">
+                <div class="rank-info">
+                    <span class="rank-label">Your Rank</span>
+                    <span class="rank-number" id="userRank">#15</span>
+                </div>
+                <div class="user-info">
+                    <div class="user-avatar">
+                        <img src="https://via.placeholder.com/50" alt="Your Avatar">
+                    </div>
+                    <div class="user-details">
+                        <h4 id="currentUserName">You</h4>
+                        <p id="currentUserPoints">0 pts</p>
+                    </div>
+                </div>
+                <div class="points-to-next">
+                    <span>Next rank: +<span id="pointsToNext">120</span> points</span>
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: 0%"></div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+    
+    <script src="js/leaderboard.js"></script>
+</body>
+</html>

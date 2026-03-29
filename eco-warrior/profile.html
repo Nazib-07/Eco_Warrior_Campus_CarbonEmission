@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Profile - Eco Warrior</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"
+    />
+    <link rel="stylesheet" href="profile.css">
+    <style>
+
+    </style>
+  </head>
+  <body>
+    <div class="dashboard-container">
+      <aside class="sidebar">
+        <div class="sidebar-header">
+          <div class="logo">
+            <i class="fas fa-leaf"></i>
+            <span>Eco Warrior</span>
+          </div>
+        </div>
+        <nav class="sidebar-nav">
+          <a href="dashboard.html" class="nav-item">Dashboard</a>
+          <a href="activities.html" class="nav-item">Activities</a>
+          <a href="statistics.html" class="nav-item">Statistics</a>
+          <a href="leaderboard.html" class="nav-item">Leaderboard</a>
+          <a href="profile.html" class="nav-item active">Profile</a>
+        </nav>
+        <div class="sidebar-footer">
+          <button onclick="logout()" class="logout-btn">
+            <i class="fas fa-sign-out-alt"></i>
+            <span>Logout</span>
+          </button>
+        </div>
+      </aside>
+
+      <main class="main-content">
+        <header class="top-bar">
+          <h2>My Profile</h2>
+          <p>Manage your account and track your achievements</p>
+        </header>
+
+        <!-- Profile Header -->
+        <div class="profile-header">
+          <div class="profile-avatar">
+            <div id="profileAvatar"></div>
+            <button class="change-photo-btn" onclick="changePhoto()">
+              <i class="fas fa-camera"></i>
+            </button>
+          </div>
+          <div class="profile-info">
+            <h2 id="profileName">Eco Warrior</h2>
+            <p class="member-since">
+              Member since <span id="memberSince">January 2024</span>
+            </p>
+            <div class="profile-stats">
+              <div class="stat">
+                <span class="stat-value" id="totalPoints">0</span>
+                <span class="stat-label">Total Points</span>
+              </div>
+              <div class="stat">
+                <span class="stat-value" id="totalActivities">0</span>
+                <span class="stat-label">Activities</span>
+              </div>
+              <div class="stat">
+                <span class="stat-value" id="totalBadges">0</span>
+                <span class="stat-label">Badges</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Badges Section -->
+        <div class="badges-section">
+          <h3>My Achievements</h3>
+          <div class="badges-grid" id="badgesGrid"></div>
+        </div>
+
+        <!-- Profile Settings -->
+        <div class="settings-section">
+          <h3>Account Settings</h3>
+          <form id="profileForm">
+            <div class="form-group">
+              <label>Full Name</label>
+              <input type="text" id="fullName" />
+            </div>
+            <div class="form-group">
+              <label>Email</label>
+              <input type="email" id="email" />
+            </div>
+            <div class="form-group">
+              <label>Bio</label>
+              <textarea
+                id="bio"
+                rows="3"
+                placeholder="Tell us about your eco journey..."
+              ></textarea>
+            </div>
+            <div class="form-group">
+              <label>Location</label>
+              <input type="text" id="location" placeholder="Your campus/city" />
+            </div>
+            <button type="submit" class="btn-primary">Save Changes</button>
+          </form>
+        </div>
+
+        <!-- Achievement Stats -->
+        <div class="achievement-stats">
+          <h3>Environmental Impact</h3>
+          <div class="impact-grid">
+            <div class="impact-item">
+              <i class="fas fa-cloud"></i>
+              <div class="impact-info">
+                <span class="impact-value" id="co2Impact">0</span>
+                <span class="impact-label">kg CO₂ Saved</span>
+              </div>
+            </div>
+            <div class="impact-item">
+              <i class="fas fa-tree"></i>
+              <div class="impact-info">
+                <span class="impact-value" id="treeImpact">0</span>
+                <span class="impact-label">Trees Equivalent</span>
+              </div>
+            </div>
+            <div class="impact-item">
+              <i class="fas fa-tint"></i>
+              <div class="impact-info">
+                <span class="impact-value" id="waterImpact">0</span>
+                <span class="impact-label">Liters Water Saved</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+
+    <button class="theme-toggle" onclick="toggleTheme()">
+      <i class="fas fa-moon"></i>
+    </button>
+
+    <script src="profile.js"></script>
+  </body>
+</html>
